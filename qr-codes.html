@@ -6,7 +6,7 @@
         <link rel="icon" type="image/x-icon" href="images/logo.jpeg">
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="color-scheme" content="dark">
-        <meta name="description" content="QR codes to download Andrew Sklyarov's resume and recommendation letter.">
+        <meta name="description" content="QR codes to download Andrew Sklyarov's resume and recommendation letter, or to visit his LinkedIn profile.">
         <style>
             .qr_grid {
                 display: flex;
@@ -76,7 +76,7 @@
 
         <main id="main-content">
             <h1>QR Codes</h1>
-            <p>Scan the QR codes below to download my resume or recommendation letter directly to your device.</p>
+            <p>Scan the QR codes below to download my resume or recommendation letter directly to your device, or to visit my LinkedIn profile.</p>
 
             <div class="qr_grid">
                 <div class="qr_card">
@@ -95,6 +95,15 @@
                          title="Scan to download Recommendation Letter"
                          loading="lazy">
                     <p>Scan to download <br><a href="download-rec-letter.html" target="_blank">Recommendation Letter (PDF)</a></p>
+                </div>
+
+                <div class="qr_card">
+                    <h2>LinkedIn</h2>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fwww.linkedin.com%2Fin%2Fandrew-sklyarov"
+                         alt="QR code to visit LinkedIn profile"
+                         title="Scan to visit LinkedIn profile"
+                         loading="lazy">
+                    <p>Scan to connect <br><a href="https://www.linkedin.com/in/andrew-sklyarov" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></p>
                 </div>
             </div>
         </main>
