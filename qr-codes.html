@@ -8,20 +8,42 @@
         <meta name="color-scheme" content="dark">
         <meta name="description" content="QR codes to download Andrew Sklyarov's resume and recommendation letter, visit his LinkedIn profile, or save his work contact card.">
         <style>
-            .qr_grid {
+            .qr_carousel {
                 display: flex;
-                flex-wrap: wrap;
-                gap: 24px;
-                margin: 20px 12%;
-                justify-content: flex-start;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                max-width: 320px;
+                margin: 20px auto;
             }
             .qr_card {
+                flex: 0 0 100%;
+                box-sizing: border-box;
+                scroll-snap-align: start;
+                scroll-snap-stop: always;
                 background-color: #525b6e;
                 border-radius: 10px;
                 padding: 24px;
                 text-align: center;
-                min-width: 260px;
-                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            }
+            .qr_controls {
+                display: flex;
+                justify-content: center;
+                gap: 16px;
+                margin-bottom: 20px;
+            }
+            .qr_controls button {
+                background-color: #525b6e;
+                color: lightgreen;
+                border: 2px solid lightgreen;
+                border-radius: 8px;
+                padding: 10px 20px;
+                font: inherit;
+                cursor: pointer;
+            }
+            @media (prefers-reduced-motion: no-preference) {
+                .qr_carousel {
+                    scroll-behavior: smooth;
+                }
             }
             .qr_card img {
                 width: 200px;
@@ -50,16 +72,6 @@
             }
             .qr_card p:last-child {
                 margin-bottom: 0 !important;
-            }
-            @media (max-width: 768px) {
-                .qr_grid {
-                    margin: 20px 4%;
-                    justify-content: center;
-                }
-                .qr_card {
-                    width: 100%;
-                    box-sizing: border-box;
-                }
             }
         </style>
     </head>
@@ -91,7 +103,7 @@
             <h1>QR Codes</h1>
             <p>Scan the QR codes below to download my resume or recommendation letter directly to your device, to visit my LinkedIn profile, or to save my work contact card.</p>
 
-            <div class="qr_grid">
+            <div class="qr_carousel" tabindex="0" role="region" aria-label="QR codes">
                 <div class="qr_card">
                     <h2>Resume</h2>
                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fanonymous-basenji.github.io%2Fdownload-resume.html"
@@ -128,6 +140,19 @@
                     <p>Scan to save <br>my SteadLabs contact card</p>
                 </div>
             </div>
+
+            <div class="qr_controls">
+                <button type="button" data-step="-1">&larr; Previous</button>
+                <button type="button" data-step="1">Next &rarr;</button>
+            </div>
         </main>
+        <script>
+            const carousel = document.querySelector('.qr_carousel');
+            document.querySelectorAll('.qr_controls button').forEach((button) => {
+                button.addEventListener('click', () => {
+                    carousel.scrollBy({ left: button.dataset.step * carousel.clientWidth });
+                });
+            });
+        </script>
     </body>
 </html>
